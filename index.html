@@ -8,8 +8,9 @@
   <meta name="description" content="Концепт сайта тюменского офиса турагентства «География» на улице Мельникайте.">
   <title>География · Из Тюмени в большой мир</title>
   <link rel="preload" href="assets/inter-bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="motion.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=river-2">
+  <script src="motion.js?v=river-2" defer></script>
+  <script src="river.js?v=river-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#brief">К подбору тура</a>
@@ -33,13 +34,7 @@
         <div class="hero-visual">
           <svg id="map" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="img" aria-labelledby="map-title">
             <title id="map-title">Иллюстрация Туры: гравюра с мостом и красной линией путешествия</title>
-            <defs>
-              <mask id="riverClip" x="0" y="0" width="1536" height="1024" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style="mask-type:alpha"><image href="assets/tura-water-mask.png" width="1536" height="1024"/></mask>
-            </defs>
             <image id="engraving" href="assets/tura.webp" width="1536" height="1024"/>
-            <g mask="url(#riverClip)" class="water-animation" aria-hidden="true">
-              <g id="river-flow"></g>
-            </g>
             <g class="map-route" aria-hidden="true">
               <path class="route-line" id="route-line" pathLength="1" d="M494 334 C530 295 585 310 625 303 C681 293 684 272 720 242 C758 212 823 211 870 208 C936 206 963 234 1025 231 C1096 226 1099 198 1163 184 C1216 168 1260 178 1329 150 C1375 128 1397 109 1419 72"/>
               <circle id="route-start" class="route-dot" cx="494" cy="334" r="12"/>
@@ -47,6 +42,8 @@
               <text class="map-label" id="map-label" x="449" y="285">Тюмень</text>
             </g>
           </svg>
+          <div class="river-layer" aria-hidden="true"><canvas id="river-current" width="768" height="512"></canvas></div>
+          <button type="button" class="river-control" id="river-toggle" aria-pressed="false" hidden><span aria-hidden="true">≈</span> Течение реки</button>
         </div>
       </section>
       <section id="brief" class="trip-section" aria-labelledby="brief-title">
