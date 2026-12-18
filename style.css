@@ -99,3 +99,24 @@ footer{border-top:1px solid #c1c3c4;color:var(--muted);font-size:13px;letter-spa
 
 .river-layer{top:50%;bottom:auto;transform:translateY(-50%)}
 @media (max-width:840px){.hero-visual{position:relative;inset:auto}}
+
+/* Atlas controls replace platform select pop-ups; options expand in the page. */
+.trip-field select[hidden],.choice-pane[hidden]{display:none}
+.choice-trigger{width:calc(100% - 9px);display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:transparent;color:inherit;text-align:left;min-height:44px;padding:6px 12px 6px clamp(8px,2vw,30px);font:400 clamp(16px,1.62vw,26px)/1.18 var(--serif)}
+.choice-trigger span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choice-trigger::after{content:"";flex:none;width:8px;height:8px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s ease}
+.choice-trigger[aria-expanded=true]{color:#a72413}
+.choice-trigger[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.choice-pane{background:#f4f2ee;border-bottom:1px solid var(--rule);padding:17px 14px 20px;animation:reveal .24s ease both}
+.choice-pane h3{margin:0 0 11px;color:#405067;font:700 14px/1.35 Inter,system-ui,sans-serif}
+.choice-list{display:flex;flex-wrap:wrap;gap:8px}
+.choice-option{border:1px solid #aeb8c3;background:#fffdfb;color:inherit;font:700 14px/1.25 Inter,system-ui,sans-serif;min-height:44px;padding:8px 13px;text-align:left;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.choice-option:hover,.choice-option:focus-visible{border-color:#a72413}
+.choice-option[aria-pressed=true]{color:#a72413;border-color:#a72413;background:#fff3ec}
+.choice-option[aria-pressed=true]::before{content:"✓";margin-right:7px}
+@media (max-width:840px){
+  .choice-trigger{width:100%;font-size:clamp(15px,3.7vw,20px);padding-inline:6px 9px}
+  .trip-field:nth-of-type(even) .choice-trigger{padding-left:10px}
+  .choice-pane{padding-inline:9px}
+  .choice-option{flex:1 1 43%;padding-inline:8px}
+}
